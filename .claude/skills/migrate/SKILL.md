@@ -39,7 +39,8 @@ Move the game's scripts into `src/` without changing what the game does. The rea
 3. Paths to things that aren't scripts stay as they are, because those objects remain in the game. If a moved script used `script.Parent` to reach a non-script object, keep that script as `stay` instead.
 4. Add `moduleForwards` to the manifest: every moved ModuleScript that a `stay` script requires, with its new location. Search the `stay` files in the export to find these.
 5. Set `languageMode` to `nonstrict` in `.luaurc`, because old code was not written for strict mode.
-6. Run `mise run format` and `mise run check`. Fix real errors. If selene only objects to old style, set that lint to `allow` in `selene.toml`.
+6. Fill in `docs/GAME.md` from the code and the person's answers, and write `docs/features/<name>.md` for each feature group (what it does, how it works). Leave `docs/STYLE.md` for later unless the look is easy to describe.
+7. Run `mise run format` and `mise run check`. Fix real errors. If selene only objects to old style, set that lint to `allow` in `selene.toml`.
 
 ## Stage 4: Rehearse in the test place
 
