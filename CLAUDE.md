@@ -79,13 +79,11 @@ These come from how Sarim writes code in our games. Follow them in every file.
 
 **Game patterns**
 - Lifecycles use the Observers utilities. Callbacks return a cleanup function or `nil`, and every connection made inside one goes into its cleanup or its `Maid`. Listener and register functions return a function that undoes them.
-- State lives in Charm atoms, one module per data group split into `actions` (immutable, `table.clone` down the path) and `selectors`. charm-sync replicates it, sending each player only their own data. Saved data comes from ProfileStore and is keyed by `UserId`, never by name.
-- Declare every remote in `core/Remotes.luau` through RemoteWrapper with a GreenTea schema. Server handlers still check by hand: types, NaN and inf, sensible ranges, that the player owns what they're using (the tool, gun or pet), distance from their character, a rate limit, and the player's `Loaded` attribute.
-- Purchases go through one receipt router in `core/` that each feature registers its products with. Grant only inside `ProcessReceipt`, never from `PromptProductPurchaseFinished`. Record each `PurchaseId` so a retried receipt can't grant twice, and don't rely on anything the player set before buying.
+- State lives in Charm atoms, one module per data group split into `actions` (immutable, `table.clone` down the path) and `selectors`. charm-sync replicates it, sending each player only their own data.
+- Declare every remote in `core/Remotes.luau` through RemoteWrapper with a GreenTea schema. Server handlers still validate by hand: types, NaN and inf, the player's `Loaded` attribute.
 - Timers and round phases use `workspace:GetServerTimeNow()`: store when they start and end, and let clients count down themselves.
 - CollectionService tags for entities. Attributes for data, read and written through one small module per entity so attribute names are typed once.
 - Settings modules stay minimal: only the few values worth tuning. Check Studio setup and config at load with `assert` and a message that says exactly what to fix.
-- Nothing dev-only ships: no hard-coded dev UserIds that grant items, no API keys or secrets in code, no backup folders in the Team place.
-- Avoid clutter such as per-folder `init.meta.json` files. Put shared helpers in `src/platform/` instead of copying them between features.
+- Avoid clutter such as per-folder `init.meta.json` files.
 
 Meet the spec with as little maintenance burden as possible. Reuse and simplify, and raise it with a programmer on the team before adding anything that needs a lot of bespoke code.
