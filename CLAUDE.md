@@ -12,7 +12,31 @@ Each session starts with no memory of earlier ones. What a later session needs t
 
 `/fiveblox:ship` keeps them current. Keep them short and true: fix a wrong line, don't add a contradicting one.
 
-Keep the conversation small: one task per session. Hand broad searches and reviews to a subagent so only its answer comes back, and search the Studio tree by narrow path instead of dumping it.
+Keep the conversation small. Hand broad searches and reviews to a subagent so only its answer comes back, and search the Studio tree by narrow path instead of dumping it.
+
+## Code, builds and sessions
+
+Every task is code, a build, or both. Say which before starting, because they're done differently:
+
+- **Code** is anything in `src/`: systems, rules, UI made in code. It runs on a task branch and is tried in the test place with Rojo.
+- **A build** is the map, models, terrain, lighting, hand-made UI and assets. It lives in the Team place and is made in Studio, by the person or by you through Studio MCP. It needs no branch and no Rojo.
+- **Both:** agree on the names and tags the code will look for first. Then do the code half on a branch and the build half in the Team place.
+
+One task per session. When a request holds pieces that could each stand alone, suggest a session for each, say which piece goes where, and carry on here if they'd rather.
+
+Pieces that touch different files can run at the same time in parallel sessions, and that is the fastest way to build. A build in the Team place can run alongside a code task, and two code tasks on different features can be written at once. Offer to start them, since in the Claude desktop app you can start sessions yourself. Only one session can sync with Rojo at a time (one port, one test place), so parallel code tasks take turns playtesting. Two sessions never edit the same files.
+
+## Quality bar
+
+FiveBlox is small, and its games compete with the best on Roblox. Working isn't finished. Think like a game designer, a UI and UX designer, a sound designer, a VFX artist, an animator and a builder at once:
+
+- Every player action gets feedback: a sound, a visual response and a clear change of state. A silent click or an instant snap is a bug.
+- UI follows `docs/STYLE.md` and reads well on phone, PC and console. It has thumb-sized targets, animates in and out, and has every state designed: empty, loading, locked, can't afford, success and error.
+- Feel matters: animation, camera, screen shake, particles, rarity colours and number pop-ups where they earn their place. Tune the numbers so the first minute feels great.
+- Builds match the game's art style. They are lit on purpose, readable at a glance, and light on parts and draw calls.
+- Design for a new player who reads nothing: they should understand what to do, why they want to, and what they got.
+- Spot what the person didn't ask for but players will notice, and offer it as a recommendation. Never grow scope silently.
+- Before calling something done, playtest it, look at screenshots, and check it against `docs/STYLE.md` and the feature's spec.
 
 ## Two places, two jobs
 
