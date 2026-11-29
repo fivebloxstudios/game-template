@@ -2,6 +2,7 @@
 _.file = ".env" # not in git. Holds MY_PLACE_ID, this person's test place.
 UNIVERSE_ID = "0"
 TEAM_PLACE_ID = "0"
+SINGLE_PLACE = "false" # "true" when everyone works in the Team place and one coder syncs into it (see CLAUDE.md)
 
 [tools]
 "github:LDGerrits/rogen" = "1.4.4"

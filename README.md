@@ -8,9 +8,14 @@ Paste this into PowerShell, then follow the questions:
 powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/fivebloxstudios/game-template/main/setup.ps1 | iex"
 ```
 
-Choose **1** to join a game, **2** to create a new one, or **3** to move a game you already have onto this workflow. Log in with your own GitHub account when the browser opens. Run it again whenever you join another game.
+Use the arrow keys to join a game, create a new one, or move a game you already have onto this workflow. Log in with your own GitHub account when the browser opens. Run it again whenever you join another game.
 
-Moving an existing game is done once, by one person. Add a sub place for each teammate in the game's Asset Manager, choose **3**, then type `/fiveblox:migrate` in Claude Code and follow along.
+A new game can work two ways, chosen during setup:
+
+- **A test place per person:** for several coders. Everyone tests code in their own place, and `/fiveblox:release` puts it into the Team place.
+- **One place for everyone:** for one coder with builders. The coder's Rojo syncs straight into the Team place, so there are no test places and no release step.
+
+Moving an existing game is done once, by one person, and uses a test place per person. Add a sub place for each teammate in the game's Asset Manager, choose **Move a game**, then type `/fiveblox:migrate` in Claude Code and follow along.
 
 ## Every day
 
@@ -28,4 +33,4 @@ Open the game's folder in Claude Code.
 
 **Build the map, and any UI made by hand, in the Team place. Test code in your own test place.** Anything you build in your test place gets thrown away.
 
-If Rojo says it can't connect to the Team place, it's doing its job. That block protects everyone's work.
+Never click Connect in Rojo while the Team place is open, except during `/fiveblox:release`. Rojo would replace the code folders for everyone.
