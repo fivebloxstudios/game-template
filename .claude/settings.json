@@ -1,5 +1,14 @@
 {
   "enableAllProjectMcpServers": true,
+  "extraKnownMarketplaces": {
+    "fiveblox": {
+      "source": { "source": "github", "repo": "fivebloxstudios/claude-plugins" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "fiveblox@fiveblox": true
+  },
   "permissions": {
     "allow": [
       "mcp__Roblox_Studio",

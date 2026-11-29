@@ -16,3 +16,5 @@ roblox.yml
 *.rbxlx.lock
 *.rbxm
 *.rbxmx
+DevPackages/
+test.project.json

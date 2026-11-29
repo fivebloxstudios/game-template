@@ -15,3 +15,7 @@ videcharm = "littensy/vide-charm@=0.4.0"
 
 [server-dependencies]
 ProfileStore = "b1ntran/profilestore@1.0.4"
+
+[dev-dependencies]
+Jest = "roblox/jest@3.21.0"
+JestGlobals = "roblox/jest-globals@3.21.0"

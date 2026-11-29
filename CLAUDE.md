@@ -10,7 +10,7 @@ Each session starts with no memory of earlier ones. What a later session needs t
 - @docs/STYLE.md: how it looks and feels. New UI follows it.
 - `docs/features/<name>.md`: how one feature works, why, and what's left. Read the notes for every feature a task touches before changing it.
 
-`/ship` keeps them current. Keep them short and true: fix a wrong line, don't add a contradicting one.
+`/fiveblox:ship` keeps them current. Keep them short and true: fix a wrong line, don't add a contradicting one.
 
 Keep the conversation small: one task per session. Hand broad searches and reviews to a subagent so only its answer comes back, and search the Studio tree by narrow path instead of dumping it.
 
@@ -19,7 +19,7 @@ Keep the conversation small: one task per session. Hand broad searches and revie
 | | Team place (`TEAM_PLACE_ID`) | Test place (`MY_PLACE_ID`, one per person) |
 |---|---|---|
 | Used for | Map, models, assets, and any UI built by hand. Everyone at once through Team Create. | Trying code from this person's branch. |
-| Rojo | Blocked, except during `/release`. | Connected while working. |
+| Rojo | Blocked, except during `/fiveblox:release`. | Connected while working. |
 | Saved how | Team Create and Roblox version history. | Disposable. Anything built here is lost at the next copy. |
 
 Code lives in git, under `src/`, including UI built in code. Everything else lives in the Team place.
@@ -35,11 +35,11 @@ Rojo must never stay connected to the Team place. It overwrites the shared sessi
 
 ## Getting new world work into a test place
 
-The test place does not update by itself. When code needs newer map or UI, ask the person to: open the Team place, File > Save to File As, open that file, File > Publish to Roblox As, and pick their own test place. Then run `/start` again.
+The test place does not update by itself. When code needs newer map or UI, ask the person to: open the Team place, File > Save to File As, open that file, File > Publish to Roblox As, and pick their own test place. Then run `/fiveblox:start` again.
 
 ## Git
 
-- `/start` begins a task, `/ship` merges it, `/release` puts `main` into the Team place.
+- The shared `fiveblox` plugin holds the workflow: `/fiveblox:start` begins a task, `/fiveblox:feature` sets up a new feature, `/fiveblox:ship` merges it, `/fiveblox:release` puts `main` into the Team place. If those commands are missing, the plugin isn't installed on this PC: run `claude plugin install fiveblox@fiveblox --scope local`, then ask the person to start a new session.
 - One short-lived branch per task, `<github-login>/<task>`. Merge the same day when possible, since long branches are what cause conflicts.
 - Commits are made as the person at this PC. Never change `user.name` or `user.email`.
 - Before changing `.rogen.json` or moving top-level `src` folders, check what the generated `default.project.json` will stop mounting.
@@ -51,6 +51,7 @@ The test place does not update by itself. When code needs newer map or UI, ask t
 - `src/platform/`: generic utilities (Observers, RemoteWrapper, util).
 - `src/core/`: game-wide code (Remotes, player data).
 - `src/features/<name>/`: one folder per feature. Keeping work in separate feature folders is what lets people work at the same time.
+- `tests/`: Jest specs, run in a real Roblox server on every pull request (`docs/CI.md`). Only the test build mounts them, at `ServerScriptService.tests`, with Jest at `ReplicatedStorage.DevPackages`.
 
 Scripts and shared modules land in different services, so `.server` and `.client` files require shared modules with `@game/ReplicatedStorage/shared/...`. `./` only works between files that end up in the same place.
 
