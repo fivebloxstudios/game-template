@@ -2,15 +2,27 @@
 
 A FiveBlox Studios Roblox game. Several people work on it at once, each on their own PC with their own Studio and Claude Code. Some of them are not programmers, so explain things in plain language, run the git commands yourself, and never ask them to resolve a merge conflict.
 
+## Project memory
+
+Each session starts with no memory of earlier ones. What a later session needs to know goes in these files, not in chat:
+
+- @docs/GAME.md: what the game is.
+- @docs/STYLE.md: how it looks and feels. New UI follows it.
+- `docs/features/<name>.md`: how one feature works, why, and what's left. Read the notes for every feature a task touches before changing it.
+
+`/ship` keeps them current. Keep them short and true: fix a wrong line, don't add a contradicting one.
+
+Keep the conversation small: one task per session. Hand broad searches and reviews to a subagent so only its answer comes back, and search the Studio tree by narrow path instead of dumping it.
+
 ## Two places, two jobs
 
 | | Team place (`TEAM_PLACE_ID`) | Test place (`MY_PLACE_ID`, one per person) |
 |---|---|---|
-| Used for | Map, UI, models, assets. Everyone at once through Team Create. | Trying code from this person's branch. |
+| Used for | Map, models, assets, and any UI built by hand. Everyone at once through Team Create. | Trying code from this person's branch. |
 | Rojo | Blocked, except during `/release`. | Connected while working. |
 | Saved how | Team Create and Roblox version history. | Disposable. Anything built here is lost at the next copy. |
 
-Code lives in git, under `src/`. Everything else lives in the Team place.
+Code lives in git, under `src/`, including UI built in code. Everything else lives in the Team place.
 
 Rojo must never stay connected to the Team place. It overwrites the shared session and deletes whatever it owns that the local checkout doesn't have, for everyone in the session. `servePlaceIds` in `.rogen.json` enforces this.
 
