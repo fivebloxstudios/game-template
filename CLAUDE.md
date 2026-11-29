@@ -19,12 +19,12 @@ Keep the conversation small: one task per session. Hand broad searches and revie
 | | Team place (`TEAM_PLACE_ID`) | Test place (`MY_PLACE_ID`, one per person) |
 |---|---|---|
 | Used for | Map, models, assets, and any UI built by hand. Everyone at once through Team Create. | Trying code from this person's branch. |
-| Rojo | Blocked, except during `/fiveblox:release`. | Connected while working. |
+| Rojo | Never connected, except during `/fiveblox:release`. | Connected while working. |
 | Saved how | Team Create and Roblox version history. | Disposable. Anything built here is lost at the next copy. |
 
 Code lives in git, under `src/`, including UI built in code. Everything else lives in the Team place.
 
-Rojo must never stay connected to the Team place. It overwrites the shared session and deletes whatever it owns that the local checkout doesn't have, for everyone in the session. `servePlaceIds` in `.rogen.json` enforces this.
+Rojo must never stay connected to the Team place. It overwrites the shared session and deletes whatever it owns that the local checkout doesn't have, for everyone in the session. Only the release server is locked to the Team place, so before telling someone to click Connect, check with `list_roblox_studios` that their test place is the one open.
 
 ## Studio MCP rules
 
