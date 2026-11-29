@@ -161,6 +161,28 @@ function Initialize-Project {
 	} finally {
 		Pop-Location
 	}
+	Install-ClaudePlugin $Path
+}
+
+function Install-ClaudePlugin {
+	param([string]$Path)
+	# the plugin lives in a private repo; fetch it over HTTPS with the GitHub login above, including later updates
+	[Environment]::SetEnvironmentVariable('CLAUDE_CODE_PLUGIN_PREFER_HTTPS', '1', 'User')
+	$env:CLAUDE_CODE_PLUGIN_PREFER_HTTPS = '1'
+
+	if (-not (Get-Command claude -ErrorAction SilentlyContinue)) {
+		Write-Host 'The first time you open this game in Claude Code, it installs the FiveBlox plugin and asks you to start a new session.'
+		return
+	}
+
+	Push-Location $Path
+	try {
+		& claude plugin marketplace add fivebloxstudios/claude-plugins | Out-Host
+		& claude plugin install fiveblox@fiveblox --scope local | Out-Host
+		if ($LASTEXITCODE -ne 0) { Write-Host 'Could not install the FiveBlox plugin now. Claude Code will install it when you open the game.' }
+	} finally {
+		Pop-Location
+	}
 }
 
 Install-IfMissing 'git' 'Git.Git'

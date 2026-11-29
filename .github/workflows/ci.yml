@@ -14,3 +14,18 @@ jobs:
         run: mise run check
       - name: Type check
         run: mise run typecheck
+
+  tests:
+    # skipped until the game's CI place is set up, see docs/CI.md
+    if: vars.ROBLOX_CI_PLACE_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: touch .env
+      - name: Run tests in a Roblox server
+        run: mise run test
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          ROBLOX_CI_UNIVERSE_ID: ${{ vars.ROBLOX_CI_UNIVERSE_ID }}
+          ROBLOX_CI_PLACE_ID: ${{ vars.ROBLOX_CI_PLACE_ID }}

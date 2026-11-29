@@ -49,12 +49,18 @@ run = [{ tasks = ["watch:rogen", "watch:rojo"] }]
 
 [tasks.format]
 description = "Format the code"
-run = "stylua src"
+run = "stylua src tests scripts"
 
 [tasks.check]
 description = "Lint the code and prove the place builds"
 depends = ["project"]
-run = ["selene src", "rojo build default.project.json --output build.rbxl"]
+run = ["selene src tests scripts", "rojo build default.project.json --output build.rbxl"]
+
+[tasks.test]
+description = "Run the specs in tests/ inside a real Roblox server (needs the CI place, see docs/CI.md)"
+depends = ["project"]
+run = "pwsh -NoProfile -File scripts/test.ps1"
+run_windows = "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1"
 
 [tasks."typecheck:definitions"]
 description = "Download Roblox type definitions matching the pinned luau-lsp"
