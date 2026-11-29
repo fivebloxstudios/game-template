@@ -58,16 +58,34 @@ Studio-only content lives in `ReplicatedStorage.assets` (lowercase) and is refer
 
 ## Code conventions
 
+These come from how Sarim writes code in our games. Follow them in every file.
+
+**Declarations and file shape**
 - `const` for every binding that is never reassigned, including `const function`. `local` only when mutated. Tabs. Strict mode comes from `.luaurc`, so no `--!strict` headers.
-- File order: services, blank line, requires (packages, shared utils, feature modules, relative last), blank line, constants (`SCREAMING_CASE` for tunables, PascalCase for instance refs).
-- Full names: `wanderer`, `deltaTime`, `offsetX`, never `w`, `dt`, `dx`. Abbreviate only names that would be 20+ characters.
-- PascalCase for scripts and table modules, camelCase for single-function modules, `xAtom` for atoms, lowercase folders.
-- Lifecycles use the Observers utilities. Callbacks return a cleanup function or `nil`. Janitor for complex lifecycles, named `xMaid`.
-- State lives in Charm atoms, with modules split into `actions` (immutable, `table.clone` down the path) and `selectors`. charm-sync replicates it.
-- Guard clauses and early returns. `WaitForChild(name, timeout)` followed by an `IsA` check.
-- Declare every remote in `core/Remotes.luau` through RemoteWrapper with a GreenTea schema. Server handlers still validate by hand: types, NaN and inf, the player's `Loaded` attribute.
-- CollectionService tags for entities. Attributes for data.
-- Settings modules stay minimal: only the few values worth tuning.
-- Avoid clutter such as per-folder `init.meta.json` files.
+- Modern Luau: `for _, item in list do` (never `pairs`/`ipairs`), `if a then b else c` expressions, backtick strings, `continue`, `+=`.
+- File order: a short header comment if the file's job isn't obvious from its name, then services one per line sorted longest name first, blank line, requires (packages, platform utils, core, feature modules, relative last), blank line, constants, then state tables, helpers, and wiring last.
+- `SCREAMING_CASE` for tunables, each with a short comment on what the number controls. PascalCase for instance refs. Name each instance path once (`const Menu = HUD.Index`) and go from there.
+
+**Naming**
+- Full names: `wanderer`, `deltaTime`, `offsetX`, never `w`, `dt`, `dx`, `idx`, `hrp`. Abbreviate only names that would be 20+ characters.
+- PascalCase for scripts and table modules, camelCase for single-function modules named after what they do (`emitParticleAt`), verbs for action modules (`AwardCoins`), lowercase folders.
+- Maps are named for their key (`LeaderstatsByPlayer`, `PlayersByStage`). The player's own data starts with `my` (`myStats`). Atoms end in `Atom`, Janitors in `Maid`, config entries read from data in `Def`. Paired names stay symmetric (`driver`/`steerer`).
+
+**Flow, comments and types**
+- Guard clauses and early returns, one condition per `if ... then return end`. A blank line between steps of different kinds.
+- Few comments, only for why, in short lowercase plain words. Credit borrowed code in its header. No commented-out code and no debug `print`s left behind.
+- Annotate every function's parameters and return. Export types other files use, with `read` fields on config. Type state tables where they're declared.
+- `WaitForChild(name, timeout)` followed by an `IsA` check, or `FindFirstChild` with a guard.
+
+**Game patterns**
+- Lifecycles use the Observers utilities. Callbacks return a cleanup function or `nil`, and every connection made inside one goes into its cleanup or its `Maid`. Listener and register functions return a function that undoes them.
+- State lives in Charm atoms, one module per data group split into `actions` (immutable, `table.clone` down the path) and `selectors`. charm-sync replicates it, sending each player only their own data. Saved data comes from ProfileStore and is keyed by `UserId`, never by name.
+- Declare every remote in `core/Remotes.luau` through RemoteWrapper with a GreenTea schema. Server handlers still check by hand: types, NaN and inf, sensible ranges, that the player owns what they're using (the tool, gun or pet), distance from their character, a rate limit, and the player's `Loaded` attribute.
+- Purchases go through one receipt router in `core/` that each feature registers its products with. Grant only inside `ProcessReceipt`, never from `PromptProductPurchaseFinished`. Record each `PurchaseId` so a retried receipt can't grant twice, and don't rely on anything the player set before buying.
+- Timers and round phases use `workspace:GetServerTimeNow()`: store when they start and end, and let clients count down themselves.
+- CollectionService tags for entities. Attributes for data, read and written through one small module per entity so attribute names are typed once.
+- Settings modules stay minimal: only the few values worth tuning. Check Studio setup and config at load with `assert` and a message that says exactly what to fix.
+- Nothing dev-only ships: no hard-coded dev UserIds that grant items, no API keys or secrets in code, no backup folders in the Team place.
+- Avoid clutter such as per-folder `init.meta.json` files. Put shared helpers in `src/platform/` instead of copying them between features.
 
 Meet the spec with as little maintenance burden as possible. Reuse and simplify, and raise it with a programmer on the team before adding anything that needs a lot of bespoke code.
