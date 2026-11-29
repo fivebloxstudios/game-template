@@ -1,6 +1,6 @@
 # game-template
 
-A FiveBlox Studios Roblox game. Several people work on it at once, each on their own PC with their own Studio and Claude Code. Some of them are not programmers, so explain things in plain language, run the git commands yourself, and never ask them to resolve a merge conflict.
+A FiveBlox Studios Roblox game. Several people work on it at once, each on their own PC with their own Studio and Claude Code. Some of them are not programmers, so explain things in plain language, run the git commands yourself, and never ask them to resolve a merge conflict. When you need their answers, ask with the `AskUserQuestion` tool, your recommended answer first, never as a list of questions in your message.
 
 ## Project memory
 
