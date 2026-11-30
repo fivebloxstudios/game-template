@@ -7,12 +7,21 @@ A FiveBlox Studios Roblox game. Several people work on it at once, each on their
 Each session starts with no memory of earlier ones. What a later session needs to know goes in these files, not in chat:
 
 - @docs/GAME.md: what the game is.
-- @docs/STYLE.md: how it looks and feels. New UI follows it.
+- `docs/STYLE.md`: how it looks, sounds and feels. Read it before any UI, sound or effects work. A rule in `.claude/rules/` reminds you when you open client code.
 - `docs/features/<name>.md`: how one feature works, why, and what's left. Read the notes for every feature a task touches before changing it.
 
 `/fiveblox:ship` keeps them current. Keep them short and true: fix a wrong line, don't add a contradicting one.
 
-Keep the conversation small. Hand broad searches and reviews to a subagent so only its answer comes back, and search the Studio tree by narrow path instead of dumping it.
+## Using Claude well
+
+Usage is limited and shared by the team, so spend it on the work, not on finding things:
+
+- Start from the feature notes, not the code. Open only the files the task needs, read the part you need, and don't re-read what's already in this conversation.
+- Hand broad searches to a subagent with `model: "haiku"`, and reviews to one with `model: "sonnet"`, so only the answer comes back. Keep your own model for design and tricky code.
+- Query Studio by narrow path, never the whole tree. Take screenshots only to check something visual, not to find out what's there.
+- Test rules and maths with a spec in `tests/` instead of repeated playtests. Playtest once, for feel, at the end.
+- Make independent calls together in one step.
+- When a task moves to a new phase (planning to building, building to checking), run `/compact` with a focus, such as `/compact keep the shop spec and open bugs`. When the person moves to an unrelated task, suggest a new session, since what's done is in the notes.
 
 ## Code, builds and sessions
 
